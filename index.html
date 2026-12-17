@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#c93435">
+  <meta name="description" content="Website luyện nói tiếng Trung HSK 3: câu hỏi, gợi ý, đáp án mẫu, pinyin và luyện phát âm bằng micro.">
+  <title>HSK 3 Speaking Practice | Luyện nói tiếng Trung</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#" aria-label="Trang chủ HSK 3">
+    <span class="brand-mark">汉</span><span><b>HSK 3</b><small>SPEAKING PRACTICE</small></span>
+  </a>
+  <div class="top-actions"><span class="level-pill">HSK · LEVEL 3</span><button id="themeBtn" class="icon-btn" title="Đổi giao diện" aria-label="Đổi giao diện">☾</button></div>
+</header>
+<main class="container">
+  <section class="hero">
+    <div><p class="eyebrow">LUYỆN NÓI TIẾNG TRUNG MỖI NGÀY</p><h1>Tự tin nói tiếng Trung<br><em>từng câu một.</em></h1><p class="hero-copy">Luyện tập theo chủ đề HSK 3 với câu hỏi, từ vựng gợi ý, đáp án tham khảo và nhận diện giọng nói.</p></div>
+    <div class="hero-stamp"><span>汉语</span><b>HSK 3</b><small>每天进步一点点</small></div>
+  </section>
+
+  <section class="stats-grid">
+    <article class="stat-card"><span class="stat-icon">📚</span><div><b id="statTopics">17</b><small>Chủ đề</small></div></article>
+    <article class="stat-card"><span class="stat-icon">❓</span><div><b id="statQuestions">0</b><small>Câu hỏi</small></div></article>
+    <article class="stat-card"><span class="stat-icon">✓</span><div><b id="statDone">0</b><small>Đã luyện</small></div></article>
+    <article class="stat-card"><span class="stat-icon">🔥</span><div><b id="statPercent">0%</b><small>Hoàn thành</small></div></article>
+  </section>
+
+  <section class="layout">
+    <aside class="sidebar card">
+      <div class="section-heading"><div><p class="eyebrow">THƯ VIỆN BÀI HỌC</p><h2>Chủ đề</h2></div><span class="count-badge" id="topicCount">17</span></div>
+      <label class="search-wrap"><span>⌕</span><input id="topicSearch" type="search" placeholder="Tìm chủ đề..."></label>
+      <nav id="topicList" class="topic-list" aria-label="Danh sách chủ đề"></nav>
+      <div class="side-note"><b>💡 Mẹo nhỏ</b><p>Hãy tự trả lời trước, sau đó mới xem đáp án mẫu để ghi nhớ tốt hơn.</p></div>
+    </aside>
+
+    <section class="lesson-column">
+      <div class="card question-card">
+        <div class="question-meta"><span id="topicBadge" class="topic-badge">CHỦ ĐỀ 1</span><span id="questionPosition" class="muted">Câu 1 / 10</span></div>
+        <div class="question-center">
+          <p class="eyebrow">CÂU HỎI LUYỆN NÓI</p>
+          <h2 id="questionText" lang="zh">你觉得好的酒店应该有什么服务？</h2>
+          <p id="questionTranslation" class="translation">Bạn nghĩ một khách sạn tốt nên có những dịch vụ gì?</p>
+          <div class="question-tools"><button id="speakQuestion" class="soft-btn">🔊 Nghe câu hỏi</button><button id="showPinyin" class="soft-btn">拼 Pinyin</button></div>
+          <p id="pinyinText" class="pinyin hidden"></p>
+        </div>
+        <div class="question-footer"><button id="prevQuestion" class="outline-btn">← Câu trước</button><div class="dots" id="questionDots"></div><button id="nextQuestion" class="primary-btn">Câu tiếp theo →</button></div>
+      </div>
+
+      <div class="card practice-card">
+        <div class="section-heading"><div><p class="eyebrow">BƯỚC 1 · CHUẨN BỊ Ý</p><h2>Gợi ý trả lời</h2></div><span class="mini-icon">✦</span></div>
+        <p class="muted">Dùng các từ vựng dưới đây để phát triển câu trả lời khoảng 3–5 câu.</p>
+        <div id="vocabChips" class="vocab-chips"></div>
+        <div class="sentence-frame"><b>Cấu trúc gợi ý</b><p id="sentenceFrame">我觉得……应该有……。另外，……也很重要。</p></div>
+      </div>
+
+      <div class="card answer-card">
+        <div class="section-heading"><div><p class="eyebrow">BƯỚC 2 · THAM KHẢO</p><h2>Đáp án mẫu HSK 3</h2></div><button id="toggleAnswer" class="text-btn">Hiện đáp án ↓</button></div>
+        <div id="sampleAnswer" class="sample-content hidden">
+          <p id="sampleChinese" class="sample-chinese" lang="zh"></p>
+          <p id="sampleVietnamese" class="sample-vietnamese"></p>
+          <div class="answer-actions"><button id="speakAnswer" class="soft-btn">🔊 Nghe đáp án</button><button id="copyAnswer" class="soft-btn">▣ Sao chép</button></div>
+        </div>
+      </div>
+
+      <div class="card microphone-card">
+        <div class="section-heading"><div><p class="eyebrow">BƯỚC 3 · LUYỆN PHÁT ÂM</p><h2>Trả lời bằng micro</h2></div><span class="mic-status" id="micStatus">Sẵn sàng</span></div>
+        <p class="muted">Bấm micro và nói tiếng Trung. Trình duyệt sẽ chuyển giọng nói thành văn bản để bạn xem lại.</p>
+        <div class="mic-area"><button id="micButton" class="mic-button" aria-label="Bắt đầu ghi âm"><span>🎙</span></button><div><b id="micTitle">Bấm để bắt đầu nói</b><small id="micHelp">Cho phép trình duyệt sử dụng micro khi được hỏi.</small></div></div>
+        <div id="speechSupport" class="support-note"></div>
+        <label class="field-label" for="myAnswer">Câu trả lời của bạn</label>
+        <textarea id="myAnswer" rows="5" placeholder="你可以在这里写答案，也可以用麦克风说中文……"></textarea>
+        <div class="answer-toolbar"><span id="charCount" class="muted">0 ký tự</span><div><button id="clearAnswer" class="outline-btn small">Xóa</button><button id="saveAnswer" class="primary-btn small">✓ Lưu câu trả lời</button></div></div>
+        <div id="savedMessage" class="saved-message" aria-live="polite"></div>
+        <div id="recognitionResult" class="recognition-result hidden"></div>
+      </div>
+      <div class="bottom-nav"><button id="bottomPrev" class="outline-btn">← Câu trước</button><button id="markDone" class="done-btn">✓ Đánh dấu đã luyện</button><button id="bottomNext" class="primary-btn">Câu tiếp theo →</button></div>
+    </section>
+  </section>
+  <section class="progress-card card">
+    <div class="section-heading"><div><p class="eyebrow">HÀNH TRÌNH CỦA BẠN</p><h2>Tiến độ học tập</h2></div><b id="progressLabel">0%</b></div>
+    <div class="progress-track"><div id="progressBar" class="progress-fill"></div></div>
+    <p id="progressDetail" class="muted">Bạn đã luyện 0 trên tổng số câu hỏi.</p>
+  </section>
+  <footer><b>HSK 3 Speaking Practice</b><span>学习中文 · 每天进步一点点</span><small>Website học tập cá nhân · Nội dung tham khảo dành cho người học HSK 3</small></footer>
+</main>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="https://unpkg.com/pinyin-pro"></script><script src="data.js"></script><script src="app.js"></script>
+</body></html>
