@@ -49,24 +49,8 @@
         <div class="question-footer"><button id="prevQuestion" class="outline-btn">← Câu trước</button><div class="dots" id="questionDots"></div><button id="nextQuestion" class="primary-btn">Câu tiếp theo →</button></div>
       </div>
 
-      <div class="card practice-card">
-        <div class="section-heading"><div><p class="eyebrow">BƯỚC 1 · CHUẨN BỊ Ý</p><h2>Gợi ý trả lời</h2></div><span class="mini-icon">✦</span></div>
-        <p class="muted">Dùng các từ vựng dưới đây để phát triển câu trả lời khoảng 3–5 câu.</p>
-        <div id="vocabChips" class="vocab-chips"></div>
-        <div class="sentence-frame"><b>Cấu trúc gợi ý</b><p id="sentenceFrame">我觉得……应该有……。另外，……也很重要。</p></div>
-      </div>
-
-      <div class="card answer-card">
-        <div class="section-heading"><div><p class="eyebrow">BƯỚC 2 · THAM KHẢO</p><h2>Đáp án mẫu HSK 3</h2></div><button id="toggleAnswer" class="text-btn">Hiện đáp án ↓</button></div>
-        <div id="sampleAnswer" class="sample-content hidden">
-          <p id="sampleChinese" class="sample-chinese" lang="zh"></p>
-          <p id="sampleVietnamese" class="sample-vietnamese"></p>
-          <div class="answer-actions"><button id="speakAnswer" class="soft-btn">🔊 Nghe đáp án</button><button id="copyAnswer" class="soft-btn">▣ Sao chép</button></div>
-        </div>
-      </div>
-
       <div class="card microphone-card">
-        <div class="section-heading"><div><p class="eyebrow">BƯỚC 3 · LUYỆN PHÁT ÂM</p><h2>Trả lời bằng micro</h2></div><span class="mic-status" id="micStatus">Sẵn sàng</span></div>
+        <div class="section-heading"><div><p class="eyebrow">BƯỚC 1 · TRẢ LỜI CÂU HỎI</p><h2>Trả lời bằng micro</h2></div><span class="mic-status" id="micStatus">Sẵn sàng</span></div>
         <p class="muted">Bấm micro và nói tiếng Trung. Trình duyệt sẽ chuyển giọng nói thành văn bản để bạn xem lại.</p>
         <div class="mic-area"><button id="micButton" class="mic-button" aria-label="Bắt đầu ghi âm"><span>🎙</span></button><div><b id="micTitle">Bấm để bắt đầu nói</b><small id="micHelp">Cho phép trình duyệt sử dụng micro khi được hỏi.</small></div></div>
         <div id="speechSupport" class="support-note"></div>
@@ -75,7 +59,37 @@
         <div class="answer-toolbar"><span id="charCount" class="muted">0 ký tự</span><div><button id="clearAnswer" class="outline-btn small">Xóa</button><button id="saveAnswer" class="primary-btn small">✓ Lưu câu trả lời</button></div></div>
         <div id="savedMessage" class="saved-message" aria-live="polite"></div>
         <div id="recognitionResult" class="recognition-result hidden"></div>
+        <div class="score-panel">
+          <div class="section-heading">
+            <div><p class="eyebrow">BƯỚC 4 · TỰ ĐÁNH GIÁ</p><h2>Chấm điểm câu trả lời</h2></div>
+            <span class="score-cap">/ 100 điểm</span>
+          </div>
+          <p class="muted">Chấm tự động theo độ dài, số câu, từ vựng chủ đề và từ nối. Đây là điểm tham khảo nội dung, không phải chấm thanh điệu hay độ chuẩn xác phát âm.</p>
+          <button id="scoreAnswer" class="primary-btn">✦ Chấm điểm câu trả lời</button>
+          <div id="scoreResult" class="score-result hidden" aria-live="polite">
+            <div class="score-total"><strong id="scoreNumber">0</strong><span>/100</span><small id="scoreLevel"></small></div>
+            <div id="scoreBreakdown" class="score-breakdown"></div>
+            <p id="scoreFeedback" class="score-feedback"></p>
+          </div>
+        </div>
       </div>
+
+      <div class="card practice-card">
+        <div class="section-heading"><div><p class="eyebrow">BƯỚC 2 · CHUẨN BỊ Ý</p><h2>Gợi ý trả lời</h2></div><span class="mini-icon">✦</span></div>
+        <p class="muted">Dùng các từ vựng dưới đây để phát triển câu trả lời khoảng 3–5 câu.</p>
+        <div id="vocabChips" class="vocab-chips"></div>
+        <div class="sentence-frame"><b>Cấu trúc gợi ý</b><p id="sentenceFrame">我觉得……应该有……。另外，……也很重要。</p></div>
+      </div>
+
+      <div class="card answer-card">
+        <div class="section-heading"><div><p class="eyebrow">BƯỚC 3 · THAM KHẢO</p><h2>Đáp án mẫu HSK 3</h2></div><button id="toggleAnswer" class="text-btn">Hiện đáp án ↓</button></div>
+        <div id="sampleAnswer" class="sample-content hidden">
+          <p id="sampleChinese" class="sample-chinese" lang="zh"></p>
+          <p id="sampleVietnamese" class="sample-vietnamese"></p>
+          <div class="answer-actions"><button id="speakAnswer" class="soft-btn">🔊 Nghe đáp án</button><button id="copyAnswer" class="soft-btn">▣ Sao chép</button></div>
+        </div>
+      </div>
+
       <div class="bottom-nav"><button id="bottomPrev" class="outline-btn">← Câu trước</button><button id="markDone" class="done-btn">✓ Đánh dấu đã luyện</button><button id="bottomNext" class="primary-btn">Câu tiếp theo →</button></div>
     </section>
   </section>

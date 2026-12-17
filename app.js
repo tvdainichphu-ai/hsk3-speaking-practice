@@ -2,15 +2,15 @@
 "use strict";
 const topics = window.HSK_TOPICS || [];
 const $ = id => document.getElementById(id);
-const state = {topic:0, question:0, done:new Set(), answers:{}, recognition:null, recording:false};
+const state = {topic:0, question:0, done:new Set(), answers:{}, scores:{}, recognition:null, recording:false};
 const totalQuestions = topics.reduce((sum,t)=>sum+t.questions.length,0);
 const storeKey = "hsk3-speaking-v1";
 function loadState(){
-  try { const saved=JSON.parse(localStorage.getItem(storeKey)||"{}"); state.done=new Set(saved.done||[]);state.answers=saved.answers||{}; }
+  try { const saved=JSON.parse(localStorage.getItem(storeKey)||"{}"); state.done=new Set(saved.done||[]);state.answers=saved.answers||{};state.scores=saved.scores||{}; }
   catch(e){ console.warn("Không thể đọc tiến độ đã lưu",e); }
 }
 function persist(){
-  try { localStorage.setItem(storeKey,JSON.stringify({done:[...state.done],answers:state.answers})); }
+  try { localStorage.setItem(storeKey,JSON.stringify({done:[...state.done],answers:state.answers,scores:state.scores})); }
   catch(e){ toast("Không thể lưu trong trình duyệt này."); }
 }
 function qKey(){return `${state.topic}:${state.question}`;}
@@ -98,6 +98,47 @@ function move(delta){
 function updateCharCount(){$("charCount").textContent=[...$("myAnswer").value].length+" ký tự";}
 function markDone(){state.done.add(qKey());persist();$("markDone").textContent="✓ Đã đánh dấu luyện";updateProgress();toast("Đã ghi nhận câu này!");}
 function saveAnswer(){state.answers[qKey()]=$("myAnswer").value;persist();$("savedMessage").textContent="Đã lưu câu trả lời trên thiết bị này.";toast("Đã lưu câu trả lời.");}
+
+function scoreAnswer(){
+ const raw=$("myAnswer").value.trim();
+ if(!raw){toast("Bạn hãy nhập hoặc nói câu trả lời trước nhé.");return;}
+ const topic=current(), hints=topic.hint.split(/[、，,]/).map(x=>x.trim()).filter(Boolean);
+ const compact=raw.replace(/\s/g,"");
+ const chineseChars=(compact.match(/[\u3400-\u9fff]/g)||[]).length;
+ const sentenceCount=(raw.match(/[。！？!?；;]/g)||[]).length || (raw.match(/[\n]/g)||[]).length+1;
+ const matched=hints.filter(word=>word && raw.includes(word));
+ const connectors=["因为","所以","但是","而且","另外","然后","如果","虽然","首先","最后","也","还"];
+ const used=connectors.filter(word=>raw.includes(word));
+ const lengthScore=Math.min(30,Math.round(chineseChars/55*30));
+ const sentenceScore=Math.min(20,Math.round(sentenceCount/4*20));
+ const vocabScore=hints.length?Math.round(matched.length/Math.min(5,hints.length)*30):0;
+ const structureScore=Math.min(20,used.length*5);
+ const total=Math.min(100,lengthScore+sentenceScore+vocabScore+structureScore);
+ const level=total>=85?"Rất tốt":total>=70?"Khá tốt":total>=50?"Cần luyện thêm":"Hãy thử nói dài hơn";
+ const notes=[];
+ if(chineseChars<45)notes.push("Hãy phát triển câu trả lời dài hơn, khoảng 3–5 câu.");
+ if(sentenceCount<3)notes.push("Thử chia ý thành ít nhất 3 câu rõ ràng.");
+ if(matched.length<Math.min(3,hints.length))notes.push("Bổ sung thêm từ vựng đúng chủ đề: "+hints.slice(0,4).join("、")+"。");
+ if(used.length<2)notes.push("Dùng từ nối như 因为、所以、然后、另外 để câu trả lời mạch lạc hơn.");
+ if(!notes.length)notes.push("Câu trả lời có độ dài và cấu trúc khá tốt. Hãy nghe lại và tự kiểm tra phát âm, thanh điệu.");
+ $("scoreNumber").textContent=total;
+ $("scoreLevel").textContent=level;
+ $("scoreBreakdown").innerHTML="";
+ [["Độ dài",lengthScore,30],["Số câu",sentenceScore,20],["Từ vựng chủ đề",vocabScore,30],["Từ nối & mạch lạc",structureScore,20]].forEach(([label,value,max])=>{
+   const row=document.createElement("div");row.className="score-row";
+   const top=document.createElement("div");top.className="score-row-top";
+   const name=document.createElement("span");name.textContent=label;
+   const points=document.createElement("b");points.textContent=value+" / "+max;
+   const track=document.createElement("div");track.className="score-track";
+   const fill=document.createElement("div");fill.className="score-fill";fill.style.width=(value/max*100)+"%";
+   top.append(name,points);track.append(fill);row.append(top,track);$("scoreBreakdown").append(row);
+ });
+ $("scoreFeedback").textContent=notes.join(" ");
+ $("scoreResult").classList.remove("hidden");
+ state.scores[qKey()]={total,breakdown:{lengthScore,sentenceScore,vocabScore,structureScore}};
+ persist();
+}
+
 function speak(text){
  if(!("speechSynthesis" in window)){toast("Trình duyệt không hỗ trợ đọc văn bản.");return;}
  window.speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(text);utterance.lang="zh-CN";utterance.rate=.82;window.speechSynthesis.speak(utterance);
@@ -139,7 +180,7 @@ $("showPinyin").onclick=()=>{
 $("copyAnswer").onclick=async()=>{try{await navigator.clipboard.writeText($("sampleChinese").textContent);toast("Đã sao chép đáp án mẫu.");}catch(e){toast("Không thể sao chép. Hãy chọn và sao chép thủ công.");}};
 $("myAnswer").addEventListener("input",()=>{state.answers[qKey()]=$("myAnswer").value;updateCharCount();});
 $("clearAnswer").onclick=()=>{if(confirm("Bạn có chắc muốn xóa câu trả lời này?")){$("myAnswer").value="";state.answers[qKey()]="";updateCharCount();persist();}};
-$("saveAnswer").onclick=saveAnswer;$("markDone").onclick=markDone;
+$("saveAnswer").onclick=saveAnswer;$("markDone").onclick=markDone;$("scoreAnswer").onclick=scoreAnswer;
 $("themeBtn").onclick=()=>{document.body.classList.toggle("dark");localStorage.setItem("hsk3-theme",document.body.classList.contains("dark")?"dark":"light");};
 if(localStorage.getItem("hsk3-theme")==="dark")document.body.classList.add("dark");
 loadState();initSpeech();render();
